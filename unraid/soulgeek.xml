@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>SoulGeek</Name>
+  <Repository>ghcr.io/pntrmrtn/soulgeek:latest</Repository>
+  <Registry>https://github.com/pntrmrtn/SoulGeek/pkgs/container/soulgeek</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/pntrmrtn/SoulGeek</Support>
+  <Project>https://github.com/pntrmrtn/SoulGeek</Project>
+  <Overview>SoulGeek: a playlist (YouTube, Spotify, Apple Music or a text file) is searched on Soulseek and downloaded to your music share, renamed and tagged. Tracks that aren't on Soulseek can come from YouTube, converted to MP3 320. Managed from the browser. – Lejátszási lista számait megkeresi a Soulseeken, és letölti a zenei megosztásodba, átnevezve és felcímkézve. Ami ott nincs meg, azt a YouTube-ról is letöltheti, MP3 320-ba alakítva. Böngészőből kezelhető. Unofficial, not affiliated with Soulseek or YouTube.</Overview>
+  <Category>Downloaders: MediaApp:Music</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/pntrmrtn/SoulGeek/main/unraid/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="Web UI" Target="8080" Default="8080" Mode="tcp" Description="A webes felület portja. – Port of the web interface." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Soulseek port" Target="50300" Default="50300" Mode="tcp" Description="Bejövő Soulseek-kapcsolatok. A gazdagép portja maradjon 50300, és a routeren is erre irányítsd. – Incoming Soulseek connections. Keep the host port at 50300 and forward it on your router." Type="Port" Display="always" Required="true" Mask="false">50300</Config>
+  <Config Name="Music" Target="/music" Default="/mnt/user/music" Mode="rw" Description="Ide tölt (a felületen ezen belül választható almappa). – Downloads go here (a subfolder can be chosen in the interface)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/music</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/soulgeek" Mode="rw" Description="Beállítások, a Soulseek-jelszó és a YouTube-eszközök. – Settings, the Soulseek password and the YouTube tools." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/soulgeek</Config>
+  <Config Name="Web UI password" Target="WEBUI_PASSWORD" Default="" Mode="" Description="Ha megadod, a felület jelszót kér (felhasználónév bármi). – If set, the interface asks for this password (any username)." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="A letöltött fájlok tulajdonosa. – Owner of downloaded files." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="A letöltött fájlok csoportja. – Group of downloaded files." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Description="Fájljogosultság. – File permission mask." Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+  <Config Name="UPnP" Target="SOULGEEK_UPNP" Default="0" Mode="" Description="1: a router automatikus portnyitása (csak Host hálózati módban működik). – 1: automatic port mapping on the router (only in Host network mode)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+</Container>
